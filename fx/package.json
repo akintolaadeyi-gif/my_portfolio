@@ -1,0 +1,16 @@
+{
+  "name": "portfolio-fx",
+  "private": true,
+  "description": "Build sources for the glass nav, liquid logo and hero gradient. Output goes to ../js/fx",
+  "scripts": { "build": "node build.mjs" },
+  "dependencies": {
+    "@paper-design/shaders": "0.0.82",
+    "@react-three/fiber": "8.18.0",
+    "@shadergradient/react": "2.4.20",
+    "html2canvas": "1.4.1",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "three": "0.160.1"
+  },
+  "devDependencies": { "esbuild": "0.28.2" }
+}
