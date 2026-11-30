@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Akinola Adeyi — Frontend / Full-Stack Engineer</title>
   <meta name="description" content="Akinola Adeyi is a frontend and full-stack engineer building fast, thoughtful web products with React, Next.js, TypeScript and Node.js." />
-  <link rel="stylesheet" href="css/style.css?v=8" />
+  <link rel="stylesheet" href="css/style.css?v=9" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300..900;1,14..32,300..900&display=swap" rel="stylesheet" />
@@ -32,12 +32,20 @@
 
   <main>
     <section class="hero" id="hero">
+      <div class="hero-gradient" id="heroGradient" aria-hidden="true">
+        <div class="hero-gradient-static"></div>
+        <div class="hero-gradient-live" id="heroGradientLive"></div>
+      </div>
       <div class="hero-top">
         <h1 class="hero-name">
           <span class="hero-name-line"><span class="hero-name-line-inner">AKINOLA</span></span>
           <span class="hero-name-line"><span class="hero-name-line-inner">ADEYI</span></span>
         </h1>
         <div class="hero-avatar" data-anim><img src="images/avatar.jpg" alt="Akinola Adeyi" class="hero-avatar-image" /></div>
+      </div>
+      <div class="hero-mark" id="heroMark" data-mask="images/akde-mask.png" data-anim>
+        <img class="hero-mark-static" src="images/akde-logo.svg" alt="AKDE" width="532" height="162" />
+        <div class="hero-mark-fx" aria-hidden="true"></div>
       </div>
       <div class="hero-bottom hero-bottom--updated">
         <div class="hero-email" data-anim>
@@ -87,5 +95,8 @@
   <footer class="footer"><div class="footer-inner"><div class="footer-col"><p>Abuja, Nigeria</p><p><a href="mailto:akintolaadeyi@gmail.com">akintolaadeyi@gmail.com</a></p></div><div class="footer-col footer-col--mid"><p>React · Next.js · TypeScript</p><p>Frontend · Full-stack · AI products</p></div><div class="footer-col footer-col--end"><p>© 2026 Akinola Adeyi</p><p>Built with HTML, CSS &amp; JavaScript</p></div></div></footer>
   <div class="toast" id="toast">Email copied!</div>
   <script src="js/main.js?v=3"></script>
+  <script type="module" src="js/fx/hero-logo.js?v=1"></script>
+  <script type="module" src="js/fx/hero-gradient.js?v=1"></script>
+  <script type="module" src="js/fx/glass-nav.js?v=1"></script>
 </body>
 </html>

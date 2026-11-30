@@ -1118,3 +1118,130 @@ button        { font-family: inherit; cursor: none; border: none; background: no
   .works-detail { padding-top: 65px; padding-bottom: 65px; }
   .works-detail h2 { font-size: clamp(2rem, 11vw, 4rem); }
 }
+
+/* ═══════════════════════════════════════════════════════════════════
+   Glass nav + hero effects
+   Sources: fx/  ·  Bundles: js/fx/
+   Every effect has a plain CSS fallback that is already on screen
+   before any script runs.
+   ═══════════════════════════════════════════════════════════════════ */
+:root { --nav-top: 12px; --nav-pill: 56px; }
+
+/* ── Floating glass nav (fallback: frosted pill, no WebGL needed) ── */
+.nav {
+  top: var(--nav-top);
+  left: var(--gx);
+  right: var(--gx);
+  height: var(--nav-pill);
+  padding: 0 22px 0 26px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  -webkit-backdrop-filter: blur(18px) saturate(1.35);
+  backdrop-filter: blur(18px) saturate(1.35);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 10px 32px rgba(10, 10, 10, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  transition: background .3s, box-shadow .3s, border-color .3s;
+}
+.nav.scrolled { border-color: rgba(255, 255, 255, 0.7); box-shadow: 0 12px 36px rgba(10, 10, 10, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.8); }
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .nav { background: rgba(255, 255, 255, 0.96); }
+}
+
+/* WebGL layer: sits behind the nav's real text and links */
+.nav-glass {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity .6s ease;
+}
+.nav--glass-on { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; border-color: transparent; }
+.nav--glass-on .nav-glass { opacity: 1; }
+.nav--glass-on.scrolled { border-color: transparent; }
+
+/* over the dark CTA */
+.nav--light {
+  background: rgba(10, 10, 10, 0.55);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  backdrop-filter: blur(18px) saturate(1.2);
+  border-color: rgba(255, 255, 255, 0.14) !important;
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+.nav--light.nav--glass-on { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; border-color: transparent !important; }
+
+/* ── Hero: gradient layer ── */
+.hero { position: relative; isolation: isolate; }
+.hero-gradient {
+  position: absolute; inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 64%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 64%, transparent 100%);
+}
+/* static version: first paint, reduced motion, data saver, no WebGL */
+.hero-gradient-static {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(60% 70% at 8% 8%, #e8dcfb 0%, rgba(232, 220, 251, 0) 70%),
+    radial-gradient(60% 70% at 12% 100%, #cfe6fb 0%, rgba(207, 230, 251, 0) 72%),
+    radial-gradient(55% 65% at 62% 100%, #d5f3e2 0%, rgba(213, 243, 226, 0) 72%),
+    radial-gradient(45% 55% at 100% 80%, #f4f1d6 0%, rgba(244, 241, 214, 0) 72%),
+    #fbfaff;
+}
+.hero-gradient-live { position: absolute; inset: 0; opacity: 0; transition: opacity 1.6s ease; }
+.hero-gradient.is-live .hero-gradient-live { opacity: 1; }
+.hero-gradient-live canvas { display: block; }
+
+/* keep the headline, bio and button comfortably readable on the pastel */
+.hero .hero-bio { color: #3a3a40; }
+.hero .hero-role, .hero .hero-email a { color: var(--ink); }
+
+/* ── Hero: liquid logo ── */
+.hero-mark {
+  position: relative;
+  width: clamp(190px, 22vw, 340px);
+  aspect-ratio: 532 / 162;
+  align-self: flex-start;
+  margin: clamp(28px, 4vw, 56px) 0 0;
+}
+.hero-mark-static,
+.hero-mark-fx { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero-mark-static { object-fit: contain; transition: opacity .9s ease; }
+.hero-mark-fx { opacity: 0; transition: opacity .9s ease; }
+.hero-mark-fx canvas { display: block; width: 100% !important; height: 100% !important; }
+.hero-mark.is-live .hero-mark-fx { opacity: 1; }
+.hero-mark.is-live .hero-mark-static { opacity: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-gradient-live, .hero-mark-fx { display: none !important; }
+  .hero-mark.is-live .hero-mark-static { opacity: 1; }
+}
+
+/* ── Mobile ── */
+@media (max-width: 840px) {
+  :root { --nav-top: 8px; --nav-pill: 48px; }
+  .nav { left: 12px; right: 12px; padding: 0 8px 0 20px; }
+
+  /* dropdown becomes a rounded glass panel under the pill */
+  .nav-links {
+    top: calc(var(--nav-top) + var(--nav-pill) + 8px);
+    left: 12px; right: 12px;
+    border-radius: 26px;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    background: rgba(255, 255, 255, 0.86);
+    -webkit-backdrop-filter: blur(22px) saturate(1.3);
+    backdrop-filter: blur(22px) saturate(1.3);
+    box-shadow: 0 18px 44px rgba(10, 10, 10, 0.14);
+    padding: 10px 22px 14px;
+  }
+  .nav--light .nav-links {
+    background: rgba(10, 10, 10, 0.82);
+    border-color: rgba(255, 255, 255, 0.12);
+  }
+  .nav-link, .nav--closed .nav-link { font-size: 1.35rem; }
+  .hero-mark { width: clamp(150px, 46vw, 220px); margin-top: 28px; }
+}
