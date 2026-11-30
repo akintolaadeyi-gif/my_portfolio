@@ -1200,25 +1200,27 @@ button        { font-family: inherit; cursor: none; border: none; background: no
 .hero .hero-bio { color: #3a3a40; }
 .hero .hero-role, .hero .hero-email a { color: var(--ink); }
 
-/* ── Hero: liquid logo ── */
-.hero-mark {
+/* ── Navbar: liquid logo ── */
+.nav-logo { display: inline-flex; align-items: center; line-height: 0; }
+.liquid-mark {
   position: relative;
-  width: clamp(190px, 22vw, 340px);
+  display: block;
+  height: 26px;
   aspect-ratio: 532 / 162;
-  align-self: flex-start;
-  margin: clamp(28px, 4vw, 56px) 0 0;
 }
-.hero-mark-static,
-.hero-mark-fx { position: absolute; inset: 0; width: 100%; height: 100%; }
-.hero-mark-static { object-fit: contain; transition: opacity .9s ease; }
-.hero-mark-fx { opacity: 0; transition: opacity .9s ease; }
-.hero-mark-fx canvas { display: block; width: 100% !important; height: 100% !important; }
-.hero-mark.is-live .hero-mark-fx { opacity: 1; }
-.hero-mark.is-live .hero-mark-static { opacity: 0; }
+.liquid-mark-static,
+.liquid-mark-fx { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.liquid-mark-static { object-fit: contain; transition: opacity .9s ease, filter .3s ease; }
+.liquid-mark-fx { opacity: 0; transition: opacity .9s ease; }
+.liquid-mark-fx canvas { display: block; width: 100% !important; height: 100% !important; }
+.liquid-mark.is-live .liquid-mark-fx { opacity: 1; }
+.liquid-mark.is-live .liquid-mark-static { opacity: 0; }
+/* static fallback goes white over the dark CTA, like the other nav items */
+.nav--light .liquid-mark-static { filter: invert(1); }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-gradient-live, .hero-mark-fx { display: none !important; }
-  .hero-mark.is-live .hero-mark-static { opacity: 1; }
+  .hero-gradient-live, .liquid-mark-fx { display: none !important; }
+  .liquid-mark.is-live .liquid-mark-static { opacity: 1; }
 }
 
 /* ── Mobile ── */
@@ -1243,5 +1245,5 @@ button        { font-family: inherit; cursor: none; border: none; background: no
     border-color: rgba(255, 255, 255, 0.12);
   }
   .nav-link, .nav--closed .nav-link { font-size: 1.35rem; }
-  .hero-mark { width: clamp(150px, 46vw, 220px); margin-top: 28px; }
+  .liquid-mark { height: 22px; }
 }
